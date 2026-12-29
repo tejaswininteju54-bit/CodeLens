@@ -1,0 +1,16 @@
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Editor settings
+.vscode/
+
+# Environment variables and secrets
+.env
+
+# Old backup files
+app.odd.py
+app_backup.py
+index_old.html

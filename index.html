@@ -1,0 +1,671 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CodeLens turns your GitHub projects into clear engineering insights." />
+  <title>CodeLens — Developer Intelligence</title>
+ 
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="navbar">
+    <a class="logo" href="#">Code<span>Lens</span><span class="logo-dot">.</span></a>
+
+    <nav aria-label="Main navigation">
+      <a href="#features">Features</a>
+      <a href="#how-it-works">How it works</a>
+    </nav>
+
+    <a class="nav-button" href="#analyze">Analyze a repository ↗</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <div class="announcement">
+          <span class="status-dot"></span>
+          YOUR PERSONAL DEVELOPER INTELLIGENCE PLATFORM
+        </div>
+
+        <h1>Your code has a story.<br />
+          <span class="gradient-text">Let's make it visible.</span>
+        </h1>
+
+        <p class="hero-description">
+          Turn your GitHub repositories into meaningful engineering insights.
+          Understand your code, discover improvements, and showcase the skills
+          you've actually built.
+        </p>
+
+        <div class="hero-actions">
+          <a class="primary-button" href="#analyze">Explore your code <span>→</span></a>
+          <a class="secondary-button" href="#features">Discover features</a>
+        </div>
+
+        <div class="hero-note">
+          <span>✦</span> Built for developers who want to grow
+        </div>
+      </div>
+
+      <div class="preview-card">
+        <div class="preview-top">
+          <div>
+            <span class="preview-label">PROJECT OVERVIEW</span>
+            <h3>Repository insights</h3>
+          </div>
+          <span class="preview-icon">⌘</span>
+        </div>
+
+        <div class="repo-preview">
+          <div class="repo-symbol">GH</div>
+          <div>
+            <strong>Your next project</strong>
+            <p>GitHub repository analysis</p>
+          </div>
+          <span class="preview-arrow">↗</span>
+        </div>
+
+        <div class="preview-divider"></div>
+
+        <div class="insight-row">
+          <div class="insight-icon purple">⌘</div>
+          <div class="insight-copy">
+            <strong>Project structure</strong>
+            <span>Understand how your code is organized</span>
+          </div>
+          <span class="insight-arrow">→</span>
+        </div>
+
+        <div class="insight-row">
+          <div class="insight-icon blue">{ }</div>
+          <div class="insight-copy">
+            <strong>Code quality</strong>
+            <span>Find opportunities to improve</span>
+          </div>
+          <span class="insight-arrow">→</span>
+        </div>
+
+        <div class="insight-row">
+          <div class="insight-icon pink">✳</div>
+          <div class="insight-copy">
+            <strong>Interview readiness</strong>
+            <span>Prepare using your own projects</span>
+          </div>
+          <span class="insight-arrow">→</span>
+        </div>
+
+        <p class="preview-footnote">
+          <span>✦</span> A clearer picture of the work you've built.
+        </p>
+      </div>
+    </section>
+
+    <section class="features-section" id="features">
+      <div class="section-heading">
+        <span class="eyebrow">WHAT CODELENS DOES</span>
+        <h2>More than a portfolio.</h2>
+        <p>Your repositories contain evidence of your skills. Let's help you understand it.</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-icon purple">⌘</div>
+          <h3>Understand your code</h3>
+          <p>Explore repository structure, languages, files, and project organization.</p>
+          <span class="feature-number">01 / INSPECT</span>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon blue">{ }</div>
+          <h3>Find ways to improve</h3>
+          <p>Identify potential code quality issues and practical engineering improvements.</p>
+          <span class="feature-number">02 / IMPROVE</span>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon pink">✳</div>
+          <h3>Show what you know</h3>
+          <p>Build an evidence-based picture of your skills and generate project-specific interview practice.</p>
+          <span class="feature-number">03 / GROW</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="workflow-section" id="how-it-works">
+      <div class="section-heading">
+        <span class="eyebrow">A SIMPLE WORKFLOW</span>
+        <h2>From repository to insights.</h2>
+        <p>A practical way to learn from the code you already have.</p>
+      </div>
+
+      <div class="workflow-grid">
+        <div class="workflow-step">
+          <span class="step-number">01</span>
+          <h3>Connect</h3>
+          <p>Start with a public GitHub repository.</p>
+        </div>
+        <div class="workflow-step">
+          <span class="step-number">02</span>
+          <h3>Analyze</h3>
+          <p>Examine the project's actual files and structure.</p>
+        </div>
+        <div class="workflow-step">
+          <span class="step-number">03</span>
+          <h3>Understand</h3>
+          <p>Explore findings and turn them into next steps.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="analyzer-section" id="analyze">
+      <div class="analyzer-panel">
+        <span class="eyebrow">YOUR NEXT STEP STARTS HERE</span>
+        <h2>Let's look inside your code.</h2>
+        <p>Enter a public GitHub repository to get started.</p>
+
+        <form id="repository-form">
+          <label for="repository-url">GitHub repository URL</label>
+          <div class="input-row">
+            <input
+              id="repository-url"
+              name="repository-url"
+              type="url"
+              placeholder="https://github.com/owner/repository"
+              required
+            />
+            <button type="submit">Analyze repository →</button>
+          </div>
+        </form>
+
+        <p id="status" class="status-message" role="status" aria-live="polite"></p>
+        <p class="privacy-note">Public repositories only for now · No GitHub password required</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="logo" href="#">Code<span>Lens</span><span class="logo-dot">.</span></a>
+    <p>Make your engineering work easier to understand.</p>
+    <span class="footer-note">BUILT TO HELP DEVELOPERS GROW</span>
+  </footer>
+
+  <script>
+    
+const repositoryForm = document.getElementById("repository-form");
+const repositoryInput = document.getElementById("repository-url");
+const statusMessage = document.getElementById("status");
+
+repositoryForm.addEventListener("submit", async function (event) {
+  event.preventDefault();
+
+  const repositoryUrl = repositoryInput.value.trim();
+
+  statusMessage.textContent = "Analyzing repository...";
+
+  try {
+    const apiUrl =
+      "http://localhost:8000/api/repository?url=" +
+      encodeURIComponent(repositoryUrl);
+
+    const response = await fetch(apiUrl);
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Repository analysis failed.");
+    }
+
+    const repo = data.repository;
+    
+
+
+
+
+    statusMessage.replaceChildren();
+    
+
+
+
+    const heading = document.createElement("h3");
+    heading.textContent = repo.full_name;
+
+    const description = document.createElement("p");
+    description.textContent =
+      repo.description || "No description available.";
+
+    const details = document.createElement("p");
+    details.textContent =
+      `⭐ ${repo.stars} stars | 🍴 ${repo.forks} forks | ` +
+      `Open issues: ${repo.open_issues}`;
+
+    const branch = document.createElement("p");
+    branch.textContent = `Default branch: ${repo.default_branch}`;
+
+    const link = document.createElement("a");
+    link.href = repo.html_url;
+    link.textContent = "View repository on GitHub";
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+
+    statusMessage.append(heading, description, details, branch, link);
+    
+    const languages = data.languages || [];
+
+    const languageHeading = document.createElement("h3");
+    languageHeading.textContent = "Programming Languages";
+
+    const languageText = document.createElement("p");
+    languageText.textContent = languages.length
+      ? languages.join(", ")
+      : "No supported programming languages detected.";
+
+    statusMessage.append(languageHeading, languageText);
+
+    
+const files = data.files || [];
+
+const fileHeading = document.createElement("h3");
+fileHeading.textContent = `Repository Files (${data.file_count || 0})`;
+
+const fileList = document.createElement("ul");
+
+const sourcePanel = document.createElement("div");
+sourcePanel.style.marginTop = "24px";
+
+
+const supportedExtensions = [
+  ".py", ".java", ".js", ".jsx", ".ts", ".tsx",
+  ".html", ".css", ".c", ".cpp", ".cc", ".cxx",
+  ".cs", ".go", ".rs", ".php", ".rb", ".sql",
+  ".kt", ".swift", ".sh", ".r", ".md", ".ipynb"
+];
+
+
+files.forEach((file) => {
+  const listItem = document.createElement("li");
+  listItem.style.display = "flex";
+  listItem.style.alignItems = "center";
+  listItem.style.justifyContent = "space-between";
+  listItem.style.flexWrap = "wrap";
+  listItem.style.gap = "10px";
+
+  const fileLabel = document.createElement("span");
+  fileLabel.textContent = `${file.path} — ${file.size} bytes`;
+  listItem.appendChild(fileLabel);
+
+  const lowerPath = file.path.toLowerCase();
+
+  const isSourceFile = supportedExtensions.some((extension) =>
+    lowerPath.endsWith(extension)
+  );
+
+  if (isSourceFile) {
+    const viewButton = document.createElement("button");
+    viewButton.type = "button";
+    viewButton.textContent = "View Code";
+
+    viewButton.style.padding = "8px 12px";
+    viewButton.style.border = "1px solid rgba(167, 139, 250, 0.4)";
+    viewButton.style.borderRadius = "8px";
+    viewButton.style.background = "rgba(139, 124, 255, 0.15)";
+    viewButton.style.color = "#e5e7eb";
+    viewButton.style.cursor = "pointer";
+
+    viewButton.addEventListener("click", async function () {
+      sourcePanel.textContent = "Loading source code...";
+
+      try {
+        const sourceApiUrl =
+          "http://localhost:8000/api/source?url=" +
+          encodeURIComponent(repositoryUrl) +
+          "&path=" +
+          encodeURIComponent(file.path);
+
+        const sourceResponse = await fetch(sourceApiUrl);
+        const sourceData = await sourceResponse.json();
+
+        if (!sourceResponse.ok) {
+          throw new Error(
+            sourceData.error || "Could not retrieve source code."
+          );
+        }
+
+        sourcePanel.replaceChildren();
+
+        const sourceHeading = document.createElement("h3");
+        sourceHeading.textContent =
+          `Source Code: ${sourceData.file_path}`;
+          
+const searchInput = document.createElement("input");
+searchInput.type = "text";
+searchInput.placeholder = "Search within this file...";
+searchInput.style.width = "100%";
+searchInput.style.boxSizing = "border-box";
+searchInput.style.padding = "12px";
+searchInput.style.marginBottom = "12px";
+searchInput.style.borderRadius = "8px";
+searchInput.style.border = "1px solid rgba(167, 139, 250, 0.4)";
+searchInput.style.background = "rgba(255, 255, 255, 0.05)";
+searchInput.style.color = "#e5e7eb";
+
+const searchResult = document.createElement("p");
+searchResult.textContent = "Type a word or function name to search.";
+
+searchInput.addEventListener("input", function () {
+  const query = searchInput.value.trim();
+  const sourceLines = sourceData.source_code.split("\n");
+  renderHighlightedCode(query);
+
+  if (!query) {
+    searchResult.textContent =
+      "Type a word or function name to search.";
+    return;
+  }
+
+  const matches = sourceLines
+    .map((line, index) => ({
+      line: line,
+      number: index + 1
+    }))
+    .filter((item) =>
+      item.line.toLowerCase().includes(query.toLowerCase())
+    );
+
+  if (matches.length === 0) {
+    searchResult.textContent = "No matching lines found.";
+  } else {
+    searchResult.textContent =
+      `Found ${matches.length} matching line(s): ` +
+      matches.map((item) => item.number).join(", ");
+  }
+});
+
+
+
+        const pre = document.createElement("pre");
+        pre.style.padding = "16px";
+        pre.style.background = "rgba(0, 0, 0, 0.35)";
+        pre.style.border = "1px solid rgba(167, 139, 250, 0.25)";
+        pre.style.borderRadius = "12px";
+        pre.style.overflowX = "auto";
+        pre.style.maxHeight = "500px";
+
+        const code = document.createElement("code");
+      
+
+        function renderHighlightedCode(query = "") {
+  code.replaceChildren();
+
+  const lines = sourceData.source_code.split("\n");
+
+  lines.forEach((line, index) => {
+    if (index > 0) {
+      code.appendChild(document.createTextNode("\n"));
+    }
+
+    if (!query) {
+      code.appendChild(document.createTextNode(line));
+      return;
+    }
+
+    const lowerLine = line.toLowerCase();
+    const lowerQuery = query.toLowerCase();
+    let start = 0;
+    let matchIndex = lowerLine.indexOf(lowerQuery, start);
+
+    while (matchIndex !== -1) {
+      code.appendChild(
+        document.createTextNode(line.slice(start, matchIndex))
+      );
+
+      const highlight = document.createElement("mark");
+      highlight.textContent = line.slice(
+        matchIndex,
+        matchIndex + query.length
+      );
+      highlight.style.background = "#fde047";
+      highlight.style.color = "#111827";
+      highlight.style.borderRadius = "3px";
+
+      code.appendChild(highlight);
+
+      start = matchIndex + query.length;
+      matchIndex = lowerLine.indexOf(lowerQuery, start);
+    }
+
+    code.appendChild(document.createTextNode(line.slice(start)));
+  });
+}
+
+renderHighlightedCode();
+
+
+const copyButton = document.createElement("button");
+copyButton.type = "button";
+copyButton.textContent = "Copy Code";
+
+copyButton.style.padding = "8px 14px";
+copyButton.style.marginBottom = "12px";
+copyButton.style.borderRadius = "8px";
+copyButton.style.border = "1px solid rgba(167, 139, 250, 0.4)";
+copyButton.style.background = "rgba(139, 124, 255, 0.15)";
+copyButton.style.color = "#e5e7eb";
+copyButton.style.cursor = "pointer";
+
+copyButton.addEventListener("click", async function () {
+  try {
+    await navigator.clipboard.writeText(sourceData.source_code);
+    copyButton.textContent = "Copied!";
+  } catch (error) {
+    copyButton.textContent = "Copy failed";
+  }
+});
+
+pre.appendChild(code);
+
+// AI code analysis controls
+const analyzeButton = document.createElement("button");
+analyzeButton.type = "button";
+analyzeButton.textContent = "Analyze with AI";
+analyzeButton.style.padding = "10px 16px";
+analyzeButton.style.margin = "8px 0 12px";
+analyzeButton.style.borderRadius = "8px";
+analyzeButton.style.border = "1px solid rgba(167, 139, 250, 0.5)";
+analyzeButton.style.background = "#7c3aed";
+analyzeButton.style.color = "#ffffff";
+analyzeButton.style.cursor = "pointer";
+
+const aiResult = document.createElement("div");
+aiResult.style.margin = "8px 0 20px";
+aiResult.style.padding = "16px";
+aiResult.style.border = "1px solid rgba(167, 139, 250, 0.25)";
+aiResult.style.borderRadius = "12px";
+aiResult.style.background = "rgba(255, 255, 255, 0.04)";
+aiResult.style.whiteSpace = "pre-wrap";
+aiResult.style.overflowWrap = "anywhere";
+aiResult.setAttribute("aria-live", "polite");
+
+
+
+
+analyzeButton.addEventListener("click", async function () {
+  analyzeButton.disabled = true;
+  analyzeButton.textContent = "Analyzing...";
+  aiResult.textContent = "AI is reviewing this file. Please wait.";
+
+  try {
+    const extension = sourceData.file_path.split(".").pop().toLowerCase();
+
+    const languageMap = {
+      py: "Python", js: "JavaScript", jsx: "JavaScript", ts: "TypeScript",
+      tsx: "TypeScript", java: "Java", c: "C", cpp: "C++", cc: "C++",
+      cxx: "C++", cs: "C#", go: "Go", rs: "Rust", php: "PHP",
+      rb: "Ruby", sql: "SQL", html: "HTML", css: "CSS", md: "Markdown",
+      sh: "Shell", r: "R", kt: "Kotlin", swift: "Swift"
+    };
+
+    const language = languageMap[extension] || extension || "unknown";
+
+    const aiResponse = await fetch("http://localhost:8000/api/analyze", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        code: sourceData.source_code,
+        language: language
+      })
+    });
+
+    const aiData = await aiResponse.json();
+
+    if (!aiResponse.ok) {
+      throw new Error(aiData.error || "AI analysis failed.");
+    }
+
+    const analysis = (aiData.analysis || "No analysis was returned.")
+      .replace(/\\([`*_])/g, "$1")
+      .replace(/\\(\d+)\./g, "$1.")
+      .replace(/\\([[\]()])/g, "$1");
+
+    aiResult.replaceChildren();
+
+    const sections = analysis
+      .split(/^###\s+/m)
+      .filter(section => section.trim());
+
+    function addFormattedLines(container, lines) {
+      let list = null;
+
+      lines.forEach(line => {
+        line = line.trim();
+        if (!line) {
+          list = null;
+          return;
+        }
+
+        const numbered = line.match(/^\d+\.\s+(.+)/);
+        const bulleted = line.match(/^[-*]\s+(.+)/);
+
+        if (numbered || bulleted) {
+          const listType = numbered ? "ol" : "ul";
+
+          if (!list || list.tagName.toLowerCase() !== listType) {
+            list = document.createElement(listType);
+            list.style.paddingLeft = "24px";
+            list.style.margin = "8px 0";
+            container.appendChild(list);
+          }
+
+          const item = document.createElement("li");
+          item.textContent = (numbered || bulleted)[1]
+            .replace(/\*\*(.*?)\*\*/g, "$1")
+            .replace(/`([^`]+)`/g, "$1");
+          item.style.margin = "5px 0";
+          list.appendChild(item);
+        } else {
+          list = null;
+          const paragraph = document.createElement("p");
+          paragraph.textContent = line
+            .replace(/\*\*(.*?)\*\*/g, "$1")
+            .replace(/`([^`]+)`/g, "$1");
+          paragraph.style.margin = "6px 0";
+          container.appendChild(paragraph);
+        }
+      });
+    }
+
+    if (sections.length === 0) {
+      const content = document.createElement("div");
+      addFormattedLines(content, analysis.split("\n"));
+      aiResult.appendChild(content);
+    } else {
+      sections.forEach(section => {
+        const lines = section.trim().split("\n");
+        const heading = document.createElement("h3");
+
+        heading.textContent = lines.shift().replace(/^#+\s*/, "").trim();
+        heading.style.color = "#702b3b";
+        heading.style.fontSize = "18px";
+        heading.style.margin = "20px 0 10px";
+
+        aiResult.appendChild(heading);
+
+        const content = document.createElement("div");
+        content.style.color = "#4b2633";
+        content.style.lineHeight = "1.8";
+
+        addFormattedLines(content, lines);
+        aiResult.appendChild(content);
+      });
+    }
+
+    aiResult.style.fontSize = "15px";
+    aiResult.style.color = "#4b2633";
+    aiResult.style.background = "#fffaf5";
+    aiResult.style.padding = "16px";
+    aiResult.style.borderRadius = "12px";
+    aiResult.style.lineHeight = "1.7";
+    aiResult.style.whiteSpace = "normal";
+    aiResult.style.overflowWrap = "anywhere";
+
+  
+} catch (error) {
+    const message =
+      error.message || "Something went wrong during code analysis.";
+
+    const backendHint =
+      message.toLowerCase().includes("fetch") ||
+      message.toLowerCase().includes("network") ||
+      message.toLowerCase().includes("connect")
+        ? "\n\nCheck that the CodeLens backend is running at http://localhost:8000."
+        : "\n\nPlease check the repository URL and try again. If the problem continues, check that the AI service is available.";
+
+    aiResult.textContent = message + backendHint;
+
+    aiResult.style.color = "#4b2633";
+    aiResult.style.whiteSpace = "pre-wrap";
+
+  } finally {
+    analyzeButton.disabled = false;
+    analyzeButton.textContent = "Analyze with AI";
+  }
+});
+
+
+sourcePanel.append(
+  sourceHeading,
+  searchInput,
+  searchResult,
+  copyButton,
+  pre,
+  analyzeButton,
+  aiResult
+);
+
+
+
+
+      } catch (error) {
+        sourcePanel.textContent =
+          error.message || "Could not load source code.";
+      }
+    });
+
+    listItem.appendChild(viewButton);
+  }
+
+  fileList.appendChild(listItem);
+});
+
+statusMessage.append(fileHeading, fileList, sourcePanel);
+
+  } catch (error) {
+    statusMessage.textContent =
+      error.message || "Could not connect to the CodeLens backend.";
+  }
+});
+
+  </script>
+</body>
+</html>
