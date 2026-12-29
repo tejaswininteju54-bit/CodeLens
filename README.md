@@ -1,129 +1,166 @@
 # CodeLens
-HEAD
 
-## Overview
+**An AI-powered GitHub repository explorer and code analysis tool.**
 
-CodeLens is an AI-powered web application designed to analyze source code from public GitHub repositories. It helps developers understand code functionality, identify potential bugs and risks, and explore possible improvements through AI-generated insights.
+CodeLens helps developers inspect public GitHub repositories, browse their files, view source code, and request AI-assisted explanations and review suggestions for individual files.
+
+> CodeLens is a learning and developer-assistance project. AI-generated feedback may be incomplete or incorrect and should always be reviewed by a developer.
 
 ## Features
 
-- GitHub Repository Analysis: Analyzes source code from publicly accessible GitHub repositories.
-- AI-Powered Code Insights: Provides explanations of code functionality, potential risks, and suggested improvements.
-- Structured Analysis Results: Presents analysis in organized sections for improved readability.
-- Error Handling: Displays appropriate error messages for invalid or inaccessible repositories and connection issues.
-- Web-Based Interface: Provides an interface for submitting repository URLs and viewing analysis results.
+- **GitHub repository lookup** — enter a public GitHub repository URL to retrieve repository information.
+- **Repository file explorer** — view the repository's file list and detected programming languages.
+- **Source-code viewer** — open supported source files directly in the interface.
+- **In-file search** — search for text within the selected source file.
+- **Copy source code** — copy the displayed file contents.
+- **AI-assisted code review** — send a selected file's source code to the configured OpenRouter model for an explanation, potential issues, and improvement suggestions.
+- **Input and API error messages** — show useful messages for invalid, unavailable, or inaccessible repositories and failed requests.
 
-## Technologies Used
+## Screenshots
 
-- Frontend: HTML, CSS, JavaScript
-- Backend: Python
-- AI Integration: OpenRouter API
-- AI Model: OpenAI GPT-4o mini (`openai/gpt-4o-mini`)
+### Repository input and validation
 
-## Project Structure
+![CodeLens repository input screen](assets/screenshots/repository-form.png)
+
+*The supplied screenshot shows the repository input area and its validation/error message. It is not a screenshot of a successful analysis result.*
+
+## Technology stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | HTML, CSS, JavaScript |
+| Backend | Python standard-library HTTP server |
+| GitHub data | GitHub REST API |
+| AI integration | OpenRouter API |
+| Config | `python-dotenv` and environment variables |
+
+The default AI model configured by the backend is `openai/gpt-4o-mini`. You can override it with the `OPENROUTER_MODEL` environment variable.
+
+## Project structure
 
 ```text
 CodeLens/
+├── app.py
 ├── index.html
 ├── style.css
-├── app.py
-├── app_backup.py
-├── app_old.py
-├── .env
+├── requirements.txt
+├── .gitignore
 └── README.md
 ```
 
-## File Descriptions
+## Requirements
 
-- `index.html`: Implements the web interface and frontend functionality.
-- `style.css`: Defines the appearance and layout of the application.
-- `app.py`: Implements the Python backend and AI analysis functionality.
-- `app_backup.py` and `app_old.py`: Contain backup or previous versions of the application.
-- `.env`: Stores local environment configuration, including the API key. This file must not be uploaded to a public repository.
-- `README.md`: Documents the project, its features, and setup instructions.
+- Python 3.9 or later
+- A modern web browser
+- An OpenRouter API key to use AI code analysis
+- Internet access to reach the GitHub and OpenRouter APIs
 
-## Prerequisites
+## Run locally
 
-Before running CodeLens, ensure that you have the following:
-
-- Python 3 installed on your system.
-- The Python packages required by the application.
-- An OpenRouter API key with access to the configured AI model.
-- An active internet connection for repository access and AI requests.
-
-## Installation and Setup
-
-### 1. Open the Project Directory
-
-Open a terminal in the CodeLens project directory.
-
-### 2. Install Dependencies
-
-Install the required Python packages using the following command:
+### 1. Clone the repository
 
 ```bash
-pip install requests python-dotenv
+git clone https://github.com/tejaswininteju54-bit/CodeLens.git
+cd CodeLens
 ```
 
-Install any additional packages required by the application, if applicable.
+### 2. Create and activate a virtual environment
 
-### 3. Configure the API Key
+**Windows PowerShell:**
 
-Create or update the `.env` file in the project directory with the following configuration:
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+If PowerShell blocks activation, you can use Command Prompt instead:
+
+```bat
+.venv\Scripts\activate.bat
+```
+
+### 3. Install dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 4. Configure your OpenRouter API key
+
+Create a file named `.env` in the project root:
 
 ```env
-OPENROUTER_API_KEY=your_api_key_here
+OPENROUTER_API_KEY=your_openrouter_api_key
 ```
 
-Replace the placeholder with your own API key. Keep the key confidential and do not upload the `.env` file to a public repository.
+Optional model override:
 
-### 4. Start the Backend
+```env
+OPENROUTER_MODEL=openai/gpt-4o-mini
+```
 
-Run the following command in the terminal:
+Keep `.env` private. Never commit API keys or other credentials to GitHub.
+
+### 5. Start the backend
 
 ```bash
 python app.py
 ```
 
-The backend should be available at:
+The backend starts at:
 
-`http://localhost:8000`
+```text
+http://localhost:8000
+```
 
-### 5. Open the Application
+You can check whether it is responding by opening:
 
-Open `index.html` using the frontend workflow configured for the project. Keep the Python backend running while using CodeLens.
+```text
+http://localhost:8000/api/health
+```
 
-## Example Usage
+### 6. Open the frontend
 
-The following public GitHub repository can be used to test CodeLens:
+With the backend still running, open `index.html` using the VS Code Live Server extension (or another local static-file server).
 
-`https://github.com/psf/requests`
+The current frontend calls the backend at `http://localhost:8000`. This is the local-development configuration; a public deployment requires a separate frontend API URL configuration and hosting setup.
 
-Enter the repository URL in the CodeLens interface and select Analyze with AI.
+## API endpoints
 
-The application generates an AI-based explanation of the available source code, potential risks, and suggested improvements.
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/api/health` | Check backend availability |
+| GET | `/api/repository?url=...` | Retrieve repository details, files, and detected languages |
+| GET | `/api/source?url=...&path=...` | Retrieve a file's source code |
+| POST | `/api/analyze` | Request AI-assisted analysis of submitted source code |
 
-## Limitations
+## Example repository to try
 
-- Analysis depends on repository accessibility and the source files supported by the application.
-- AI-generated findings may contain inaccuracies or identify potential risks that are not actual defects.
-- Suggested improvements should be reviewed and tested before implementation.
-- Successful analysis requires a running backend, network connectivity, and a valid API configuration.
+Use a public repository such as:
 
-## Security Considerations
+```text
+https://github.com/psf/requests
+```
 
-- Keep API keys and other credentials confidential.
-- Do not upload `.env` or files containing sensitive configuration to public repositories.
-- Review AI-generated recommendations before applying them to production code.
+Enter the URL in CodeLens, inspect the repository files, open a supported source file, and select **Analyze with AI**.
 
-## Future Enhancements
+## Security and responsible use
 
-- Expand support for additional programming languages and repository structures.
-- Improve the accuracy and reliability of code analysis.
-- Introduce automated tests for frontend and backend functionality.
-- Enhance the presentation and navigation of analysis results.
+- Keep your OpenRouter API key in `.env`; do not place it in frontend JavaScript.
+- Do not commit `.env`, virtual environments, or local secrets.
+- CodeLens currently targets public GitHub repositories; it does not provide authenticated access to private repositories.
+- Treat source code from external repositories as untrusted input.
+- AI analysis is advisory, not a guarantee that code is correct, secure, or free of defects.
+- Review and test suggestions before applying them.
 
-## Project Status
+## Current status
 
-CodeLens is an ongoing project focused on improving code comprehension and supporting software development through AI-assisted code analysis.
+The local application has been manually exercised with a public repository and an invalid or inaccessible repository URL. Automated backend tests and public deployment are planned improvements and are not yet documented as completed features.
 
+## Future improvements
+
+- Add automated backend tests.
+- Improve the layout and readability of AI analysis results.
+- Configure environment-based frontend/backend URLs.
+- Deploy the application for public access.
+- Add more detailed screenshots and usage examples.
