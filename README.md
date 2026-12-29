@@ -1,4 +1,5 @@
 # CodeLens
+HEAD
 
 ## Overview
 
@@ -125,3 +126,4 @@ The application generates an AI-based explanation of the available source code, 
 ## Project Status
 
 CodeLens is an ongoing project focused on improving code comprehension and supporting software development through AI-assisted code analysis.
+
