@@ -479,16 +479,17 @@ class CodeLensHandler(BaseHTTPRequestHandler):
 
 
 # Start the backend server
-if __name__ == "__main__":
-    server = HTTPServer(("localhost", 8000), CodeLensHandler)
 
-    print("CodeLens backend is running at http://localhost:8000")
-    print("Health check: http://localhost:8000/api/health")
-    print("Repository API: http://localhost:8000/api/repository?url=GITHUB_URL")
-    print("Source API: http://localhost:8000/api/source?url=GITHUB_URL&path=FILE_PATH")
+if __name__ == "__main__":
+    PORT = int(os.environ.get("PORT", 8000))
+
+    server = HTTPServer(("0.0.0.0", PORT), CodeLensHandler)
+
+    print(f"CodeLens backend is running on port {PORT}")
 
     try:
         server.serve_forever()
     except KeyboardInterrupt:
         print("\nCodeLens backend stopped.")
         server.server_close()
+
