@@ -594,9 +594,7 @@ function addFormattedLines(container, lines) {
         const heading = document.createElement("h3");
 
         heading.textContent = lines.shift().replace(/^#+\s*/, "").trim();
-        heading.style.color = "#702b3b";
-        heading.style.fontSize = "18px";
-        heading.style.margin = "20px 0 10px";
+        heading.classList.add("ai-report-heading");
 
         aiResult.appendChild(heading);
 

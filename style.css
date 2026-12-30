@@ -1046,3 +1046,30 @@ select:focus-visible {
   line-height: 1.85;
   color: #79515A;
 }
+.ai-report-heading {
+    color: #702b3b;
+    font-size: 18px;
+    font-weight: 700;
+    margin: 20px 0 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #ead8dc;
+}
+.ai-report {
+    color: #4b2633;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.ai-report p {
+    margin: 8px 0 14px;
+}
+
+.ai-report ul,
+.ai-report ol {
+    padding-left: 25px;
+    margin: 10px 0 16px;
+}
+
+.ai-report li {
+    margin-bottom: 8px;
+}
